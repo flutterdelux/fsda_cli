@@ -51,7 +51,7 @@ const config: Config = {
               banner: 'unmaintained',
             },
           },
-          editUrl: 'https://github.com/flutter-delux/fsda_cli/tree/main/website/',
+          editUrl: 'https://github.com/flutterdelux/fsda_cli/tree/main/website/',
         },
         blog: false,
         theme: {
@@ -75,7 +75,7 @@ const config: Config = {
           dropdownActiveClassDisabled: true,
         },
         {
-          href: 'https://github.com/flutter-delux/fsda_cli',
+          href: 'https://github.com/flutterdelux/fsda_cli',
           label: 'GitHub',
           position: 'right',
         },
@@ -102,11 +102,11 @@ const config: Config = {
           items: [
             {
               label: 'GitHub Repository',
-              href: 'https://github.com/flutter-delux/fsda_cli',
+              href: 'https://github.com/flutterdelux/fsda_cli',
             },
             {
               label: 'Issue Tracker',
-              href: 'https://github.com/flutter-delux/fsda_cli/issues',
+              href: 'https://github.com/flutterdelux/fsda_cli/issues',
             },
           ],
         },
