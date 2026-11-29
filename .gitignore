@@ -28,3 +28,7 @@ ehthumbs.db
 
 # Coverage testing reports
 /coverage/
+
+# AI Agent CLI documentation bundle (generated)
+/cli-doc-bundle/
+*.zip

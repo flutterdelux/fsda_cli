@@ -1,0 +1,48 @@
+name: Build & Publish CLI Agent Bundle
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'website/docs/**'
+      - 'website/versioned_docs/**'
+      - 'website/versions.json'
+      - 'tool/build-cli-doc-bundle.mjs'
+      - '.github/workflows/cli-doc-bundle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cli-doc-bundle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build CLI bundle
+        run: node tool/build-cli-doc-bundle.mjs
+
+      - name: Package fsda-cli-doc-bundle.zip
+        run: |
+          cd cli-doc-bundle
+          zip -r ../fsda-cli-doc-bundle.zip .
+
+      - name: Upload zip to latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: cli-doc-bundle-latest
+          name: FSDA CLI Documentation Bundle (Latest)
+          body: |
+            Official CLI reference bundle (`.fsda/cli/`) generated automatically from the FSDA CLI Docusaurus documentation.
+            Extract into the root of your Flutter workspace alongside `fsda-agent-bundle.zip`.
+          files: fsda-cli-doc-bundle.zip
+          prerelease: false

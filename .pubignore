@@ -1,6 +1,9 @@
 # Documentation and site artifacts
 /website/
 /docs/
+/cli-doc-bundle/
+*.zip
+
 
 # Generated local binary artifacts
 /build/
