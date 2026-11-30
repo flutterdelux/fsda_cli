@@ -1,3 +1,12 @@
+## 2.0.1-dev.1
+
+### Added
+
+- Add `fsda agent` command to fetch and extract official FSDA architecture (`AGENTS.md`, `.fsda/architecture/`) and CLI documentation (`.fsda/cli/`) bundles into the workspace for IDE AI agents.
+- Automatically add `.fsda/architecture/` and `.fsda/cli/` entries to the workspace root `.gitignore` during `fsda agent` setup.
+- Automatically add `.fsda/run.sh` entry to the workspace root `.gitignore` during workspace initialization.
+
+
 ## 2.0.0
 
 Stable release of **FSDA CLI v2.0.0**, introducing a unified command architecture and three flexible code generation workflows (Imperative, Declarative, and Batch).

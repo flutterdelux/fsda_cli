@@ -24,7 +24,7 @@ abstract class WorkspaceGuardCommand extends BaseCommand {
     final workspace = await configService.fsdaWorkspace;
     if (workspace == null) {
       logger.error(
-        'This command must be run inside an FSDA workspace root (where "fsda.yaml" is located).',
+        'This command must be run inside an FSDA workspace root (where ".fsda/config.yaml" is located).',
       );
       return errorUsage;
     }

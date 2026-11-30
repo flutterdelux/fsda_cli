@@ -4,6 +4,7 @@ import 'package:args/command_runner.dart';
 import '../../core/constants/cli_info.dart';
 import '../cli_logger.dart';
 import '../di/injection.dart';
+import 'agent_command.dart';
 import 'apply_command.dart';
 import 'compose_command.dart';
 import 'configure_app_command.dart';
@@ -375,6 +376,16 @@ void registerCommands(CommandRunner<int> runner) {
   runner.addCommand(
     RunCommand(
       runService: sl(),
+      configService: sl(),
+      logger: sl(),
+      reportService: sl(),
+      directoryService: sl(),
+    ),
+  );
+
+  runner.addCommand(
+    AgentCommand(
+      agentService: sl(),
       configService: sl(),
       logger: sl(),
       reportService: sl(),

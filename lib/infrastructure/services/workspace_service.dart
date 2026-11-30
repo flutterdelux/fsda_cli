@@ -34,6 +34,9 @@ class WorkspaceService {
 
     onProgress('Creating run file...');
     await _createRunFile(workspace);
+
+    onProgress('Updating root .gitignore...');
+    await _updateGitignore(workspace.workspacePath);
   }
 
   Future<void> _createDirectoryStructure(WorkspaceParam workspace) async {
@@ -71,5 +74,51 @@ class WorkspaceService {
 
     await _fileService.writeAsString(path: path, content: content);
     _reportService.addCreated(path);
+  }
+
+  Future<void> _updateGitignore(String rootPath) async {
+    final gitignorePath = p.join(rootPath, '.gitignore');
+    const entriesToIgnore = ['.fsda/run.sh'];
+
+    if (!await _fileService.exists(gitignorePath)) {
+      final initialContent = [
+        '# FSDA Config',
+        ...entriesToIgnore,
+        '',
+      ].join('\n');
+      await _fileService.writeAsString(
+        path: gitignorePath,
+        content: initialContent,
+      );
+      _reportService.addCreated(gitignorePath);
+      return;
+    }
+
+    final currentContent = await _fileService.readAsString(gitignorePath);
+    final existingLines = currentContent
+        .split('\n')
+        .map((line) => line.trim())
+        .toSet();
+
+    final missingEntries = entriesToIgnore
+        .where((entry) => !existingLines.contains(entry))
+        .toList();
+
+    if (missingEntries.isEmpty) return;
+
+    final buffer = StringBuffer(currentContent);
+    if (!currentContent.endsWith('\n')) {
+      buffer.writeln();
+    }
+    buffer.writeln('\n# FSDA Config');
+    for (final entry in missingEntries) {
+      buffer.writeln(entry);
+    }
+
+    await _fileService.writeAsString(
+      path: gitignorePath,
+      content: buffer.toString(),
+    );
+    _reportService.addInjected(gitignorePath);
   }
 }
