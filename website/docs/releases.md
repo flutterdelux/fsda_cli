@@ -4,18 +4,26 @@ title: Releases & Migration Notes
 slug: /releases
 ---
 
-This page summarizes documentation channels, new workflows in v2.0.0, and migration notes for daily CLI usage.
+This page summarizes documentation channels, new workflows in v2.x, and migration notes for daily CLI usage.
 
 ## Version Channels
 
 | Channel | Meaning |
 | --- | --- |
-| `2.0.0` (Current) | Stable documentation for CLI v2.0.0. |
+| `2.1.0` (Current) | Stable documentation for CLI v2.1.0. |
+| `2.0.0` | Historical snapshot for CLI v2.0.0. |
 | `dev` | Ongoing development on the `main` branch. |
 | `1.1.0` | Historical snapshot for CLI v1.1.0. |
 | `1.0.16` | Historical snapshot for CLI v1.0.16. |
 
 Use the version dropdown in the top-right navbar to switch channels.
+
+## What's New in v2.1.0
+
+- **AI Agent Context Setup (`fsda agent`):** Added the `fsda agent` command to fetch and extract official FSDA architecture (`AGENTS.md`, `.fsda/architecture/`) and CLI reference documentation (`.fsda/cli/`) bundles directly into your workspace for IDE AI agents.
+- **Automatic `.gitignore` Management:**
+  - `fsda agent` automatically appends `.fsda/architecture/` and `.fsda/cli/` to the workspace root `.gitignore`.
+  - `fsda init` automatically appends `.fsda/run.sh` to the workspace root `.gitignore`.
 
 ## What's New in v2.0.0
 

@@ -18,7 +18,7 @@ Before installing FSDA CLI, make sure your environment has:
 ## Install Globally
 
 ```bash
-dart pub global activate fsda_cli "2.0.1-dev.1"
+dart pub global activate fsda_cli
 ```
 
 Verify installation:

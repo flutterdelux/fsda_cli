@@ -14,6 +14,9 @@ Commands in FSDA CLI are organized according to the architectural development li
 ### 1. Workspace & Infrastructure
 * **[Workspace](./workspace.md)** (`create`) — Initializes the root monorepo project with `.fsda/config.yaml` and declarative plan directories.
 * **[Package](./package.md)** (`pkg list`, `pkg get`, `pkg add`, `pkg rm`) — Manages internal template packages and dependencies.
+* **[Agent](./agent.md)** (`agent`) — Downloads and configures FSDA architecture and CLI reference bundles for IDE AI agents.
+* **[Run](./run.md)** (`run`) — Executes sequential workspace automation scripts defined in `.fsda/run.sh`.
+
 
 ### 2. Core Layer & Domain Modelling (Module Level)
 * **[Module](./module.md)** (`gen -m`) — Scaffolds a new module from the brick template.

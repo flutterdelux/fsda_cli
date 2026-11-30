@@ -14,6 +14,7 @@ const sidebars: SidebarsConfig = {
       },
       items: [
         'commands/commands-workspace',
+        'commands/commands-agent',
         'commands/commands-run',
         'commands/commands-package',
         'commands/commands-module',
