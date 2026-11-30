@@ -31,16 +31,20 @@ const config: Config = {
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
           includeCurrentVersion: true,
-          lastVersion: '2.0.0',
+          lastVersion: '2.1.0',
           versions: {
             current: {
               label: 'dev',
               path: 'dev',
               banner: 'unreleased',
             },
+            '2.1.0': {
+              label: '2.1.0',
+              banner: 'none',
+            },
             '2.0.0': {
               label: '2.0.0',
-              banner: 'none',
+              banner: 'unmaintained',
             },
             '1.1.0': {
               label: '1.1.0',
