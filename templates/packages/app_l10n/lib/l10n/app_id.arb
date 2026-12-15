@@ -95,5 +95,6 @@
   "coreFailureNetworkError": "Kesalahan jaringan",
   "coreFailureTimeoutError": "Permintaan habis waktu",
   "coreFailureServerError": "Kesalahan server",
-  "coreFailureCacheError": "Kesalahan cache"
+  "coreFailureCacheError": "Kesalahan cache",
+  "coreFailureValidationError": "Data tidak valid"
 }

@@ -1,3 +1,9 @@
+## 2.2.0
+
+- add validationError to app_l10n and app_core template, alos to app brick extension failure.
+- app_breakpoints & responsive_x move to app_ui from app_core
+- fix infra spec package template set to pure dart package
+
 ## 2.1.0
 
 ### Added

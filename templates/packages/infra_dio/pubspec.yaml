@@ -7,8 +7,6 @@ environment:
   sdk:
 
 dependencies:
-  flutter:
-    sdk: flutter
   app_core:
     path: ../app_core
 

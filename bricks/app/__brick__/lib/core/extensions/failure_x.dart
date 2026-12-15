@@ -16,6 +16,7 @@ extension FailureX on Failure {
         .unauthenticated => l10n.coreFailureUnauthenticated,
         .unauthorized => l10n.coreFailureUnauthorized,
         .serviceUnavailable => l10n.coreFailureServiceUnavailable,
+        .validationError => l10n.coreFailureValidationError,
       };
     }
 

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/errors/core_failure.dart';
@@ -94,7 +93,7 @@ sealed class CoreException with _$CoreException implements AppException {
       return CoreException.timeoutError(msg: msg, st: st);
     }
 
-    if (e is PlatformException && e.code == 'service_unavailable') {
+    if (e.toString().contains('service_unavailable')) {
       return CoreException.serviceUnavailable(msg: msg, st: st);
     }
 

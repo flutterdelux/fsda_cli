@@ -1,5 +1,7 @@
+export 'src/constants/app_breakpoints.dart';
 export 'src/extensions/color_scheme_x.dart';
 export 'src/extensions/color_x.dart';
+export 'src/extensions/responsive_x.dart';
 export 'src/extensions/snackbar_x.dart';
 export 'src/extensions/string_color_x.dart';
 export 'src/theme/app_theme.dart';

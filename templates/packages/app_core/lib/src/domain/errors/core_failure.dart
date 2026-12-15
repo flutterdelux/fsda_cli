@@ -8,4 +8,5 @@ enum CoreFailure implements Failure {
   timeoutError,
   serverError,
   cacheError,
+  validationError,
 }

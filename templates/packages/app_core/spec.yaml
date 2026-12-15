@@ -2,7 +2,7 @@ dependencies:
   - freezed_annotation
 
 dev_dependencies:
-  - flutter_lints
+  - lints
   - build_runner
   - freezed
 
